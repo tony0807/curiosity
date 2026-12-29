@@ -88,6 +88,39 @@ function build() {
   input.addEventListener('keydown', event => {
     if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); form.requestSubmit(); }
   });
+
+  // Drag the panel by its header (mouse + touch). Right/bottom anchoring is
+  // swapped for left/top on first drag and stays for the session.
+  const head = document.getElementById('cw-head');
+  let drag = null;
+  head.addEventListener('pointerdown', event => {
+    if (event.target.closest('button')) return;
+    drag = {
+      pointerId: event.pointerId,
+      dx: panel.offsetLeft - event.clientX,
+      dy: panel.offsetTop - event.clientY,
+    };
+    panel.style.right = 'auto';
+    panel.style.bottom = 'auto';
+    panel.style.left = `${panel.offsetLeft}px`;
+    panel.style.top = `${panel.offsetTop}px`;
+    head.setPointerCapture(event.pointerId);
+  });
+  head.addEventListener('pointermove', event => {
+    if (!drag || event.pointerId !== drag.pointerId) return;
+    const w = panel.offsetWidth, h = panel.offsetHeight;
+    const x = Math.min(Math.max(event.clientX + drag.dx, 0), Math.max(innerWidth - w, 0));
+    const y = Math.min(Math.max(event.clientY + drag.dy, 0), Math.max(innerHeight - h, 0));
+    panel.style.left = `${x}px`;
+    panel.style.top = `${y}px`;
+  });
+  const endDrag = event => {
+    if (!drag || event.pointerId !== drag.pointerId) return;
+    drag = null;
+    head.releasePointerCapture(event.pointerId);
+  };
+  head.addEventListener('pointerup', endDrag);
+  head.addEventListener('pointercancel', endDrag);
 }
 
 function toggle(open) {
@@ -105,6 +138,12 @@ function showNotice(text) {
   el.hidden = false;
   clearTimeout(showNotice.timer);
   showNotice.timer = setTimeout(() => { el.hidden = true; }, 4000);
+}
+
+function noticeError(body, fallback) {
+  const msg = body?.error?.message || fallback;
+  const diag = body?.error?.diagnosticId;
+  showNotice(diag ? `${msg}（${diag}）` : msg);
 }
 
 // ---------- API ----------
@@ -197,7 +236,7 @@ async function newConversation() {
   stream.cancel();
   const res = await api('/conversations', { method: 'POST', headers: { 'idempotency-key': uuid() }, body: '{}' });
   if (res.status === 401) { setLogin(false); return; }
-  if (!res.ok) { showNotice(res.body?.error?.message || '创建失败'); return; }
+  if (!res.ok) { noticeError(res.body, '创建失败'); return; }
   open(res.body.conversation);
   await loadList();
   document.getElementById('cw-input').focus();
@@ -207,7 +246,7 @@ async function send(text) {
   state.reconnectTries = 0;
   if (!state.active) {
     const res = await api('/conversations', { method: 'POST', headers: { 'idempotency-key': uuid() }, body: '{}' });
-    if (!res.ok) { showNotice(res.body?.error?.message || '创建失败'); return; }
+    if (!res.ok) { noticeError(res.body, '创建失败'); return; }
     open(res.body.conversation);
   }
   if (!state.ready) {
@@ -222,7 +261,7 @@ async function send(text) {
   if (code === 'dispatch_unknown') { connect(); return; } // 事件流会对账
   if (code === 'conversation_busy') { showNotice('请等当前回复结束，或先点停止'); return; }
   if (code === 'request_conflict') { showNotice('发送冲突，请重试'); return; }
-  if (!res.ok) { showNotice(res.body?.error?.message || '发送失败'); return; }
+  if (!res.ok) { noticeError(res.body, '发送失败'); return; }
   if (res.body?.conversation) {
     apply(res.body.conversation);
     if (['running', 'pending'].includes(state.active.state)) connect();

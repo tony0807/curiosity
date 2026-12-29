@@ -80,7 +80,9 @@ a{color:var(--accent)}
   transition:opacity .18s ease,transform .18s ease;overflow:hidden}
 #cw-panel.open{opacity:1;transform:none;pointer-events:auto}
 .cw-head{display:flex;align-items:center;justify-content:space-between;padding:.7rem .9rem;
-  border-bottom:1px solid var(--line);background:var(--code-bg)}
+  border-bottom:1px solid var(--line);background:var(--code-bg);
+  cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none}
+.cw-head:active{cursor:grabbing}
 .cw-title{font-weight:600;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cw-head-actions{display:flex;gap:.4rem}
 .cw-btn{width:2rem;height:2rem;border:1px solid var(--line);background:var(--card);color:var(--ink);
@@ -119,6 +121,11 @@ a{color:var(--accent)}
 .cw-send{border:none;border-radius:2rem;background:var(--accent);color:#fff;padding:.35rem 1.1rem;
   font-size:.88rem;font-weight:600;cursor:pointer}
 .cw-send:disabled{opacity:.4;cursor:default}
+@media (max-width:480px){
+  #cw-panel{width:min(340px,86vw);height:min(480px,56vh)}
+  #cw-fab{padding:.6rem .8rem}
+  #cw-fab .cw-fab-text{display:none}
+}
 </style>
 </head>
 <body>
