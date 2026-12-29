@@ -36,6 +36,25 @@ th{background:var(--code-bg);font-weight:600}
 .relation{margin-top:2.5rem;padding:1.2rem 1.4rem;border:1px solid var(--accent);
   border-radius:.6rem;background:var(--card)}
 .relation h2{border:none;margin:0 0 .5rem;padding:0;font-size:1.1rem;color:var(--accent)}
+.steps{background:var(--card);border:1px solid var(--line);border-radius:.6rem;
+  padding:1.2rem;margin:1.2rem 0}
+.steps-head{font-size:.8rem;color:var(--sub);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.6rem}
+.steps-title{font-weight:600;margin:.2rem 0 .5rem;color:var(--accent)}
+.steps-text{margin:0;min-height:3.4em}
+.steps-nav{display:flex;align-items:center;gap:.8rem;margin-top:1rem}
+.steps-nav button{flex:1;padding:.5rem;border:1px solid var(--accent);background:transparent;
+  color:var(--accent);border-radius:.4rem;font-size:.9rem;cursor:pointer}
+.steps-nav button:disabled{opacity:.35;cursor:default}
+.steps-progress{font-size:.8rem;color:var(--sub);min-width:3rem;text-align:center}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.steps-body.switching{animation:fadeUp .3s ease}
+details.dive{margin:1.2rem 0;border:1px solid var(--line);border-radius:.6rem;background:var(--card);overflow:hidden}
+details.dive summary{padding:.8rem 1.1rem;cursor:pointer;font-weight:600;color:var(--accent);
+  background:var(--code-bg);list-style:none;position:relative}
+details.dive summary::after{content:"+";position:absolute;right:1.1rem;font-weight:400}
+details.dive[open] summary::after{content:"–"}
+details.dive .dive-body{padding:.8rem 1.1rem}
+details.dive a{display:block;margin:.3rem 0}
 .sources{margin-top:2rem;font-size:.9rem;color:var(--sub)}
 .sources ol{margin:.4rem 0 0 1.2rem;padding:0}
 .sources a{color:var(--accent);word-break:break-all}
@@ -72,6 +91,32 @@ a{color:var(--accent)}
 </footer>
 </div>
 <script src="../js/mermaid.min.js"></script>
-<script>mermaid.initialize({startOnLoad:true,theme:'neutral'});</script>
+<script src="../js/echarts.min.js"></script>
+<script>
+mermaid.initialize({startOnLoad:true,theme:'neutral'});
+// 分步动态讲解器
+document.querySelectorAll('.steps').forEach(function(el){
+  var steps=JSON.parse(el.getAttribute('data-steps'));
+  var body=el.querySelector('.steps-body'),bar=el.querySelector('.steps-progress');
+  var prev=el.querySelector('.step-prev'),next=el.querySelector('.step-next'),i=0;
+  function show(){
+    body.classList.remove('switching');void body.offsetWidth;body.classList.add('switching');
+    var s=steps[i];
+    body.innerHTML='<div class="steps-title">'+(i+1)+'. '+s.title+'</div><p class="steps-text">'+s.text+'</p>';
+    bar.textContent=(i+1)+' / '+steps.length;
+    prev.disabled=(i===0);next.disabled=(i===steps.length-1);
+  }
+  prev.addEventListener('click',function(){if(i>0){i--;show();}});
+  next.addEventListener('click',function(){if(i<steps.length-1){i++;show();}});
+  show();
+});
+// 动态数据图（echarts）
+document.querySelectorAll('.chart').forEach(function(el){
+  var opt=JSON.parse(el.getAttribute('data-option'));
+  var c=echarts.init(el, null, {renderer:'svg'});
+  c.setOption(opt);
+  window.addEventListener('resize',function(){c.resize();});
+});
+</script>
 </body>
 </html>

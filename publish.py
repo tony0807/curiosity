@@ -29,6 +29,26 @@ def render_section(sec):
         label = esc(sec.get("label", "图解"))
         return (f'<div class="diagram"><div class="diagram-label">{label}</div>'
                 f'<pre class="mermaid">{esc(sec["code"])}</pre></div>')
+    if t == "echarts":
+        label = esc(sec.get("label", "动态图解"))
+        opt = html.escape(json.dumps(sec["option"], ensure_ascii=False), quote=True)
+        return (f'<div class="diagram"><div class="diagram-label">{label}</div>'
+                f'<div class="chart" style="height:320px" data-option="{opt}"></div></div>')
+    if t == "steps":
+        label = esc(sec.get("label", "分步讲解"))
+        data = html.escape(json.dumps(sec["steps"], ensure_ascii=False), quote=True)
+        return (f'<div class="steps" data-steps="{data}">'
+                f'<div class="steps-head">{label}</div><div class="steps-body"></div>'
+                f'<div class="steps-nav"><button class="step-prev">上一步</button>'
+                f'<span class="steps-progress"></span>'
+                f'<button class="step-next">下一步</button></div></div>')
+    if t == "details":
+        links = "".join(
+            f'<a href="{esc(i["url"])}">{esc(i["title"])}'
+            f'{(" — "+esc(i["note"])) if i.get("note") else ""}</a>'
+            for i in sec["items"])
+        return (f'<details class="dive"><summary>{esc(sec["summary"])}</summary>'
+                f'<div class="dive-body">{links}</div></details>')
     if t == "table":
         head = "".join(f"<th>{esc(h)}</th>" for h in sec["headers"])
         rows = "".join(

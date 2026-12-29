@@ -16,8 +16,29 @@
       ["公平性", "少扔者补贴多扔者", "谁产生谁付费，按量分摊"],
       ["行政成本", "低", "需印袋/查袋/罚款，成本更高"]
     ]},
+    {"type": "steps", "label": "分步讲解 · 税票制如何改变行为", "steps": [
+      {"title": "固定年费时代", "text": "垃圾费平摊进年度账单，多扔一袋不多花一分钱——理性人的最优选择是：不分类、随便扔。"},
+      {"title": "按袋计费", "text": "每袋 CHF 1.5-2 的边际成本出现在每一次扔垃圾的瞬间——分类突然变成\"省钱\"而非\"道德\"。"},
+      {"title": "回收免费", "text": "正确行为的通道永远免费——制度因此不被绕开，道德号召让位于价格结构。"}
+    ]},
     {"type": "h2", "text": "四、反直觉账本：神话与套利"},
     {"type": "p", "text": "第一，\"瑞士回收世界第一\"是个被夸大的神话。欧洲环境署（EEA）2025 年数据：瑞士回收率 52%，与欧盟均值 49% 接近，且已多年停滞。第二，论人均垃圾总量，瑞士反而高于欧洲均值（含建筑垃圾人均超 1.7 吨）。税票制的真实功绩不是总量神话，而是把城市生活垃圾导向回收与焚烧、把填埋清零。第三，任何价格制度都有套利者：\"垃圾旅游\"真实存在——有人把垃圾带到免票的邻国或塞进公共垃圾桶，法国边境小镇就公开抱怨过瑞士垃圾入境。"},
+    {"type": "echarts", "label": "动态图解 · 瑞士 vs 欧盟回收率（%）", "option": {
+      "title": {"text": "城市垃圾回收率对比（EEA 2025）", "textStyle": {"fontSize": 14}, "left": "center"},
+      "tooltip": {"trigger": "axis"},
+      "xAxis": {"type": "category", "data": ["瑞士", "EU-27 均值"]},
+      "yAxis": {"type": "value", "max": 60},
+      "series": [{"type": "bar", "data": [52, 49],
+        "itemStyle": {"color": {"type": "linear", "x": 0, "y": 0, "x2": 0, "y2": 1,
+          "colorStops": [{"offset": 0, "color": "#b4552d"}, {"offset": 1, "color": "#e08a5a"}]}},
+        "label": {"show": true, "position": "top"},
+        "animationDuration": 1400, "animationEasing": "bounceOut"}]}},
+    {"type": "details", "summary": "想继续深入？四个延伸入口", "items": [
+      {"title": "Wikipedia: Waste management in Switzerland", "url": "https://en.wikipedia.org/wiki/Waste_management_in_Switzerland", "note": "制度全貌与禁填埋历史"},
+      {"title": "EEA 瑞士市政垃圾概况（2025）", "url": "https://www.eea.europa.eu/en/topics/in-depth/waste-and-recycling/municipal-and-packaging-waste-management-country-profiles-2025/ch-municipal-waste-factsheet.pdf/@@download/file", "note": "52% 回收率原始数据"},
+      {"title": "How to Swiss 垃圾回收指南", "url": "https://howtoswiss.com/guides/waste-recycling", "note": "新移民实操：袋子/日历/分类规则"},
+      {"title": "OECD 市政垃圾数据浏览器", "url": "https://data-explorer.oecd.org/vis?fs%5B0%5D=Topic,2%7CEnvironment%20and%20climate%20change%23ENV%23%7CResource%20efficiency%20and%20circular%20economy%23ENV_REC%23%7CWaste%20management%23ENV_REC_WAS%23&pg=0&fc=Topic&snb=1&tm=percentage%20landfill", "note": "各国填埋/焚烧/回收趋势对比"}
+    ]},
     {"type": "h2", "text": "五、可以带走的三条制度设计原则"},
     {"type": "list", "items": [
       "价格信号 > 道德号召：改变行为的不是宣传，是每次决策时的成本结构。",
