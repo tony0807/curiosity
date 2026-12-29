@@ -1,13 +1,19 @@
 #!/usr/bin/env python3
-"""好奇心讲透站点发布器。用法: python3 publish.py content/YYYY-MM-DD.json"""
+"""好奇心讲透站点发布器。用法: python3 publish.py content/YYYY-MM-DD.json
+输出两路：GitHub Pages 镜像（本目录）+ Qoder Sites 站点（chat/curiosity-site/web）。"""
 import html
 import json
+import shutil
 import sys
-from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).parent
 TEMPLATE = (ROOT / "template.html").read_text(encoding="utf-8")
+# Qoder Sites 项目 web 目录（会话工作区内的固定路径）
+SITE_WEB = Path("/Users/tony/ai-app/chat/curiosity-site/web")
+# 主站文章地址前缀（首次发布后填入，如 https://xxx.qoder.site/articles）；
+# 非空时镜像站页面的「AI 伴读」按钮会跳转主站对应文章。
+SITE_ARTICLE_BASE = "https://curiosity-g3fpnjdxbtb.qoder.website/articles"
 
 
 def esc(s):
@@ -58,7 +64,7 @@ def render_section(sec):
     raise ValueError(f"未知段落类型: {t}")
 
 
-def build_article(content):
+def build_article(content, chat_home=""):
     body = "".join(render_section(s) for s in content["sections"])
     sources = "".join(
         f'<li><a href="{esc(s["url"])}">{esc(s["title"])}</a></li>'
@@ -69,7 +75,8 @@ def build_article(content):
             .replace("{{SUMMARY}}", esc(content["summary"]))
             .replace("{{BODY}}", body)
             .replace("{{RELATION}}", esc(content["relation"]))
-            .replace("{{SOURCES}}", sources))
+            .replace("{{SOURCES}}", sources)
+            .replace("{{CHAT_HOME}}", esc(chat_home)))
 
 
 def build_index(items):
@@ -99,15 +106,27 @@ def main():
     src = ROOT / sys.argv[1]
     content = json.loads(src.read_text(encoding="utf-8"))
     d = content["date"]
+    # GitHub Pages 镜像：AI 伴读按钮跳主站（SITE_ARTICLE_BASE 未配置时原位降级）
+    chat_home = f"{SITE_ARTICLE_BASE}/{d}.html" if SITE_ARTICLE_BASE else ""
     (ROOT / "articles").mkdir(exist_ok=True)
-    (ROOT / f"articles/{d}.html").write_text(build_article(content), encoding="utf-8")
+    (ROOT / f"articles/{d}.html").write_text(build_article(content, chat_home), encoding="utf-8")
 
     items = []
     for f in sorted((ROOT / "content").glob("*.json"), reverse=True):
         c = json.loads(f.read_text(encoding="utf-8"))
         items.append({"date": c["date"], "title": c["title"]})
     (ROOT / "index.html").write_text(build_index(items), encoding="utf-8")
-    print(f"已生成 articles/{d}.html 与 index.html（共 {len(items)} 篇）")
+
+    # Qoder Sites 站点：本页内嵌 AI 伴读（chat_home 留空 = 同源对话）
+    note = f"已生成 articles/{d}.html 与 index.html（共 {len(items)} 篇）"
+    if SITE_WEB.exists():
+        (SITE_WEB / "articles").mkdir(exist_ok=True)
+        (SITE_WEB / f"articles/{d}.html").write_text(build_article(content, ""), encoding="utf-8")
+        site_items = items
+        (SITE_WEB / "index.html").write_text(build_index(site_items), encoding="utf-8")
+        shutil.copytree(ROOT / "js", SITE_WEB / "js", dirs_exist_ok=True)
+        note += " + 站点 web/"
+    print(note)
 
 
 if __name__ == "__main__":
