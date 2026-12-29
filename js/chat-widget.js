@@ -77,10 +77,14 @@ function build() {
     const text = input.value.trim();
     if (!text || !state.loggedIn) return;
     input.value = '';
+    document.getElementById('cw-send').disabled = true;
     send(text);
   });
   const input = document.getElementById('cw-input');
-  input.addEventListener('input', () => { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 120) + 'px'; });
+  input.addEventListener('input', () => {
+    input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 120) + 'px';
+    document.getElementById('cw-send').disabled = !input.value.trim();
+  });
   input.addEventListener('keydown', event => {
     if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); form.requestSubmit(); }
   });
@@ -127,7 +131,7 @@ async function init() {
     localStorage.removeItem('cw-active');
   }
   if (state.conversations.length) open(state.conversations[0]);
-  else renderWelcome();
+  else renderWelcome(true);
 }
 
 function setLogin(loggedIn) {
@@ -206,7 +210,10 @@ async function send(text) {
     if (!res.ok) { showNotice(res.body?.error?.message || '创建失败'); return; }
     open(res.body.conversation);
   }
-  if (!state.ready) { showNotice('正在连接，稍后再试'); return; }
+  if (!state.ready) {
+    for (let i = 0; i < 20 && !state.ready; i++) await new Promise(r => setTimeout(r, 100));
+    if (!state.ready) { showNotice('正在连接，稍后再试'); return; }
+  }
   const res = await api(`/conversations/${encodeURIComponent(state.active.id)}/messages`, {
     method: 'POST', headers: { 'idempotency-key': uuid() }, body: JSON.stringify({ text }),
   });
