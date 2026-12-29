@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>瑞士垃圾袋为什么卖 2 瑞郎？一个 40 年制度实验的完整账本 · 每日好奇心讲透</title>
+<style>
+:root{
+  --bg:#faf9f7; --card:#ffffff; --ink:#1f2328; --sub:#6b7280;
+  --accent:#b4552d; --accent-soft:#f6e8df; --line:#e8e4dd; --code-bg:#f4f2ee;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+  line-height:1.85;font-size:17px}
+.wrap{max-width:46rem;margin:0 auto;padding:2.5rem 1.25rem 4rem}
+header{border-bottom:2px solid var(--ink);padding-bottom:1rem;margin-bottom:2rem}
+.brand{font-size:.85rem;letter-spacing:.12em;color:var(--sub);text-transform:uppercase}
+h1{font-size:1.75rem;line-height:1.4;margin:.5rem 0 .75rem}
+.date{font-size:.9rem;color:var(--sub)}
+.summary{background:var(--accent-soft);border-left:4px solid var(--accent);
+  padding:1rem 1.25rem;border-radius:0 .5rem .5rem 0;margin:1.5rem 0;font-weight:500}
+.summary b{color:var(--accent)}
+h2{font-size:1.25rem;margin:2.2rem 0 .8rem;padding-bottom:.35rem;border-bottom:1px solid var(--line)}
+p{margin:.8rem 0}
+ul,ol{margin:.8rem 0;padding-left:1.5rem}
+li{margin:.35rem 0}
+blockquote{margin:1.2rem 0;padding:.6rem 1.2rem;background:var(--code-bg);
+  border-left:3px solid var(--sub);border-radius:0 .4rem .4rem 0;color:#4b5563}
+table{width:100%;border-collapse:collapse;margin:1.2rem 0;font-size:.95rem;background:var(--card)}
+th,td{border:1px solid var(--line);padding:.6rem .8rem;text-align:left}
+th{background:var(--code-bg);font-weight:600}
+.diagram{background:var(--card);border:1px solid var(--line);border-radius:.6rem;
+  padding:1.2rem;margin:1.2rem 0;overflow-x:auto}
+.diagram-label{font-size:.8rem;color:var(--sub);letter-spacing:.08em;margin-bottom:.6rem;text-transform:uppercase}
+.relation{margin-top:2.5rem;padding:1.2rem 1.4rem;border:1px solid var(--accent);
+  border-radius:.6rem;background:var(--card)}
+.relation h2{border:none;margin:0 0 .5rem;padding:0;font-size:1.1rem;color:var(--accent)}
+.sources{margin-top:2rem;font-size:.9rem;color:var(--sub)}
+.sources ol{margin:.4rem 0 0 1.2rem;padding:0}
+.sources a{color:var(--accent);word-break:break-all}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);
+  font-size:.85rem;color:var(--sub);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+a{color:var(--accent)}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#14161a;--card:#1d2026;--ink:#e6e8eb;--sub:#9aa3af;
+    --accent:#e08a5a;--accent-soft:#2a211c;--line:#2d323a;--code-bg:#23272e}
+  blockquote{color:#b8c0ca}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">每日好奇心讲透 · Curiosity Daily</div>
+  <h1>瑞士垃圾袋为什么卖 2 瑞郎？一个 40 年制度实验的完整账本</h1>
+  <div class="date">2026-12-29</div>
+</header>
+<div class="summary"><b>一句话结论：</b>袋子本身只值 4 分钱，贵出的 2 瑞郎是一张预付的"扔垃圾税票"——瑞士把垃圾费从"固定年费"改造成"按袋计费"，用价格信号而非道德号召解决了填埋危机。</div>
+<h2>一、起源：40 年前的填埋危机</h2><p>1980-90 年代的瑞士和所有发达国家一样，垃圾填埋场接近饱和。转折点是 2000 年：瑞士成为欧洲最早立法禁止填埋未经处理可燃垃圾的国家之一。此后垃圾处置的主路径变为焚烧（发电+供暖），但焚烧很贵——贵到必须重新设计"钱从哪来"。答案是让产生垃圾的人直接付费：污染者付费原则（Polluter Pays Principle）。</p><h2>二、税票怎么运作</h2><p>全国约四分之三的市镇实行按袋计费：生活垃圾必须装在官方销售的垃圾袋（或贴官方税票）里，环卫才收。价格解剖：苏黎世一个 35 升官方袋卖 CHF 1.55-2.00（2025 年 6 月数据），而电商上普通 35L 袋 250 个才 11 瑞郎——约 4.4 分一个。贵出的 35-45 倍差价，本质是"收集+焚烧处置费"的预付税。各市镇的袋子互不通用、价格各异（约 CHF 1.5-3/35L），你买的税票只能本地用。</p><div class="diagram"><div class="diagram-label">图解 · 瑞士垃圾的决策路径</div><pre class="mermaid">flowchart TD
+  A[家里产生垃圾] --&gt; B{可回收?}
+  B --&gt;|纸/玻璃/PET/金属/厨余| C[送到免费回收点]
+  B --&gt;|不可回收| D[购买官方袋 含税 CHF1.5-2/35L]
+  D --&gt; E[指定日放路边]
+  E --&gt; F{环卫检查袋合规?}
+  F --&gt;|合规| G[收走→焚烧厂→发电供暖]
+  F --&gt;|无税票/不合规| H[拒收+贴警告条 屡犯罚款]</pre></div><h2>三、为什么有效：行为经济学的账本</h2><p>关键在于把"看不见的年费"变成"每次可见的边际成本"。固定年费制度下，多扔一袋不多花一分钱，理性人没有动力分类；按袋计费后，每扔一袋肉疼一次，而回收全免费——价格结构本身搭出了"分类比乱扔更便宜"的选择架构。这不是罚款导向的恐吓，而是《助推》里 nudge 的政府级应用：不禁止你扔，只是让正确选项更便宜。</p><table><tr><th>维度</th><th>固定年费</th><th>按袋计费（瑞士现行）</th></tr><tr><td>多扔一袋的边际成本</td><td>0</td><td>CHF 1.5-2，立刻可感知</td></tr><tr><td>分类的动力</td><td>靠道德号召</td><td>回收免费 vs 扔垃圾付费，价差驱动</td></tr><tr><td>公平性</td><td>少扔者补贴多扔者</td><td>谁产生谁付费，按量分摊</td></tr><tr><td>行政成本</td><td>低</td><td>需印袋/查袋/罚款，成本更高</td></tr></table><h2>四、反直觉账本：神话与套利</h2><p>第一，"瑞士回收世界第一"是个被夸大的神话。欧洲环境署（EEA）2025 年数据：瑞士回收率 52%，与欧盟均值 49% 接近，且已多年停滞。第二，论人均垃圾总量，瑞士反而高于欧洲均值（含建筑垃圾人均超 1.7 吨）。税票制的真实功绩不是总量神话，而是把城市生活垃圾导向回收与焚烧、把填埋清零。第三，任何价格制度都有套利者："垃圾旅游"真实存在——有人把垃圾带到免票的邻国或塞进公共垃圾桶，法国边境小镇就公开抱怨过瑞士垃圾入境。</p><h2>五、可以带走的三条制度设计原则</h2><ul><li>价格信号 &gt; 道德号召：改变行为的不是宣传，是每次决策时的成本结构。</li><li>激励必须闭环到个人：费用落在产生垃圾的那个决策者头上，而不是平摊消失。</li><li>永远给"正确行为"留免费通道：回收免费，是这套制度不被绕开的泄压阀。</li></ul><blockquote>延伸思考：你每天用的电信套餐、云服务计费，和这张垃圾税票是同一个设计哲学——把固定费用改造成按量计费，用户的每一个动作都有了价格。你工作中做成本模型时，这是可以直接迁移的思维工具。</blockquote>
+<div class="relation">
+  <h2>和你的关系</h2>
+  <p>你在 Zollikofen 扔的每一袋垃圾，都是一次真实发生的成本-收益决策——这正是你读《助推》时学到的理论在现实中最大规模的制度实验。想查你所在市镇的官方袋价格、颜色和丢弃日历，说一声，我翻市政官网给你做成一张表。</p>
+</div>
+<div class="sources">
+  <strong>来源与延伸阅读</strong>
+  <ol><li><a href="https://www.eea.europa.eu/en/topics/in-depth/waste-and-recycling/municipal-and-packaging-waste-management-country-profiles-2025/ch-municipal-waste-factsheet.pdf/@@download/file">EEA：瑞士市政垃圾概况（回收率 52%）</a></li><li><a href="https://en.wikipedia.org/wiki/Waste_management_in_Switzerland">Wikipedia: Waste management in Switzerland（污染者付费/禁填埋）</a></li><li><a href="https://howtoswiss.com/guides/waste-recycling">How to Swiss：垃圾回收指南（苏黎世 35L 袋价）</a></li></ol>
+</div>
+<footer>
+  <a href="../index.html">← 全部讲透文章</a>
+  <span>由 AI 每日检索·核实·撰写</span>
+</footer>
+</div>
+<script src="../js/mermaid.min.js"></script>
+<script>mermaid.initialize({startOnLoad:true,theme:'neutral'});</script>
+</body>
+</html>

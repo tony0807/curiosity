@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+"""好奇心讲透站点发布器。用法: python3 publish.py content/YYYY-MM-DD.json"""
+import html
+import json
+import sys
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).parent
+TEMPLATE = (ROOT / "template.html").read_text(encoding="utf-8")
+
+
+def esc(s):
+    return html.escape(str(s), quote=False)
+
+
+def render_section(sec):
+    t = sec["type"]
+    if t == "h2":
+        return f"<h2>{esc(sec['text'])}</h2>"
+    if t == "p":
+        return f"<p>{esc(sec['text'])}</p>"
+    if t == "quote":
+        return f"<blockquote>{esc(sec['text'])}</blockquote>"
+    if t == "list":
+        items = "".join(f"<li>{esc(i)}</li>" for i in sec["items"])
+        return f"<ul>{items}</ul>"
+    if t == "mermaid":
+        label = esc(sec.get("label", "图解"))
+        return (f'<div class="diagram"><div class="diagram-label">{label}</div>'
+                f'<pre class="mermaid">{esc(sec["code"])}</pre></div>')
+    if t == "table":
+        head = "".join(f"<th>{esc(h)}</th>" for h in sec["headers"])
+        rows = "".join(
+            "<tr>" + "".join(f"<td>{esc(c)}</td>" for c in r) + "</tr>"
+            for r in sec["rows"])
+        return f"<table><tr>{head}</tr>{rows}</table>"
+    raise ValueError(f"未知段落类型: {t}")
+
+
+def build_article(content):
+    body = "".join(render_section(s) for s in content["sections"])
+    sources = "".join(
+        f'<li><a href="{esc(s["url"])}">{esc(s["title"])}</a></li>'
+        for s in content["sources"])
+    return (TEMPLATE
+            .replace("{{TITLE}}", esc(content["title"]))
+            .replace("{{DATE}}", esc(content["date"]))
+            .replace("{{SUMMARY}}", esc(content["summary"]))
+            .replace("{{BODY}}", body)
+            .replace("{{RELATION}}", esc(content["relation"]))
+            .replace("{{SOURCES}}", sources))
+
+
+def build_index(items):
+    lis = "".join(
+        f'<li><a href="articles/{i["date"]}.html">{esc(i["title"])}</a>'
+        f'<span class="d">{esc(i["date"])}</span></li>' for i in items)
+    css = """
+    body{font-family:-apple-system,"PingFang SC","Noto Sans SC",sans-serif;
+      background:#faf9f7;color:#1f2328;max-width:40rem;margin:0 auto;padding:3rem 1.25rem;line-height:1.8}
+    h1{font-size:1.6rem;border-bottom:2px solid #1f2328;padding-bottom:.5rem}
+    ul{list-style:none;padding:0}
+    li{padding:.7rem 0;border-bottom:1px solid #e8e4dd;display:flex;justify-content:space-between;gap:1rem}
+    a{color:#b4552d;text-decoration:none;font-weight:500}
+    .d{color:#6b7280;font-size:.85rem;white-space:nowrap}
+    p{color:#6b7280}
+    """
+    return (f"<!DOCTYPE html><html lang='zh-CN'><head><meta charset='UTF-8'>"
+            f"<meta name='viewport' content='width=device-width,initial-scale=1'>"
+            f"<title>每日好奇心讲透 · 归档</title><style>{css}</style></head>"
+            f"<body><h1>每日好奇心讲透</h1><p>每天讲透一个知识点。</p>"
+            f"<ul>{lis}</ul></body></html>")
+
+
+def main():
+    if len(sys.argv) != 2:
+        sys.exit("用法: python3 publish.py content/YYYY-MM-DD.json")
+    src = ROOT / sys.argv[1]
+    content = json.loads(src.read_text(encoding="utf-8"))
+    d = content["date"]
+    (ROOT / "articles").mkdir(exist_ok=True)
+    (ROOT / f"articles/{d}.html").write_text(build_article(content), encoding="utf-8")
+
+    items = []
+    for f in sorted((ROOT / "content").glob("*.json"), reverse=True):
+        c = json.loads(f.read_text(encoding="utf-8"))
+        items.append({"date": c["date"], "title": c["title"]})
+    (ROOT / "index.html").write_text(build_index(items), encoding="utf-8")
+    print(f"已生成 articles/{d}.html 与 index.html（共 {len(items)} 篇）")
+
+
+if __name__ == "__main__":
+    main()
