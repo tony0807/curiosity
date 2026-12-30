@@ -32,7 +32,7 @@ function build() {
   const fab = document.createElement('button');
   fab.id = 'cw-fab';
   fab.setAttribute('aria-label', '打开 AI 伴读');
-  fab.innerHTML = '<span class="cw-fab-mark">✦</span><span class="cw-fab-text">AI 伴读</span>';
+  fab.innerHTML = '<span class="cw-fab-mark">✦</span>';
   document.body.appendChild(fab);
 
   const panel = document.createElement('div');
@@ -222,7 +222,9 @@ async function select(id) {
 
 function open(conv) {
   state.active = { ...conv };
-  state.ready = false;
+  // Terminal conversations are fully loaded and immediately sendable; only
+  // running/pending states must wait for the events stream's ready frame.
+  state.ready = TERMINAL.has(conv.state);
   state.reconnectTries = 0;
   localStorage.setItem('cw-active', conv.id);
   document.getElementById('cw-title').textContent = conv.title || '新的对话';
@@ -297,6 +299,7 @@ function connect() {
 function apply(conv) {
   if (!state.active || conv.id !== state.active.id) return;
   state.active = { ...conv };
+  if (TERMINAL.has(conv.state)) state.ready = true;
   render();
   const stop = document.getElementById('cw-stop');
   stop.hidden = !['running', 'pending'].includes(conv.state);
