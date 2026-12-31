@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>瑞士冬天，为什么山下灰了一整天，山上却阳光灿烂？ · 每日好奇心讲透</title>
+<style>
+:root{
+  --bg:#faf9f7; --card:#ffffff; --ink:#1f2328; --sub:#6b7280;
+  --accent:#b4552d; --accent-soft:#f6e8df; --line:#e8e4dd; --code-bg:#f4f2ee;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+  line-height:1.85;font-size:17px}
+.wrap{max-width:46rem;margin:0 auto;padding:2.5rem 1.25rem 4rem}
+header{border-bottom:2px solid var(--ink);padding-bottom:1rem;margin-bottom:2rem}
+.brand{font-size:.85rem;letter-spacing:.12em;color:var(--sub);text-transform:uppercase}
+h1{font-size:1.75rem;line-height:1.4;margin:.5rem 0 .75rem}
+.date{font-size:.9rem;color:var(--sub)}
+.summary{background:var(--accent-soft);border-left:4px solid var(--accent);
+  padding:1rem 1.25rem;border-radius:0 .5rem .5rem 0;margin:1.5rem 0;font-weight:500}
+.summary b{color:var(--accent)}
+h2{font-size:1.25rem;margin:2.2rem 0 .8rem;padding-bottom:.35rem;border-bottom:1px solid var(--line)}
+p{margin:.8rem 0}
+ul,ol{margin:.8rem 0;padding-left:1.5rem}
+li{margin:.35rem 0}
+blockquote{margin:1.2rem 0;padding:.6rem 1.2rem;background:var(--code-bg);
+  border-left:3px solid var(--sub);border-radius:0 .4rem .4rem 0;color:#4b5563}
+table{width:100%;border-collapse:collapse;margin:1.2rem 0;font-size:.95rem;background:var(--card)}
+th,td{border:1px solid var(--line);padding:.6rem .8rem;text-align:left}
+th{background:var(--code-bg);font-weight:600}
+.diagram{background:var(--card);border:1px solid var(--line);border-radius:.6rem;
+  padding:1.2rem;margin:1.2rem 0;overflow-x:auto}
+.diagram-label{font-size:.8rem;color:var(--sub);letter-spacing:.08em;margin-bottom:.6rem;text-transform:uppercase}
+.relation{margin-top:2.5rem;padding:1.2rem 1.4rem;border:1px solid var(--accent);
+  border-radius:.6rem;background:var(--card)}
+.relation h2{border:none;margin:0 0 .5rem;padding:0;font-size:1.1rem;color:var(--accent)}
+.steps{background:var(--card);border:1px solid var(--line);border-radius:.6rem;
+  padding:1.2rem;margin:1.2rem 0}
+.steps-head{font-size:.8rem;color:var(--sub);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.6rem}
+.steps-title{font-weight:600;margin:.2rem 0 .5rem;color:var(--accent)}
+.steps-text{margin:0;min-height:3.4em}
+.steps-nav{display:flex;align-items:center;gap:.8rem;margin-top:1rem}
+.steps-nav button{flex:1;padding:.5rem;border:1px solid var(--accent);background:transparent;
+  color:var(--accent);border-radius:.4rem;font-size:.9rem;cursor:pointer}
+.steps-nav button:disabled{opacity:.35;cursor:default}
+.steps-progress{font-size:.8rem;color:var(--sub);min-width:3rem;text-align:center}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.steps-body.switching{animation:fadeUp .3s ease}
+details.dive{margin:1.2rem 0;border:1px solid var(--line);border-radius:.6rem;background:var(--card);overflow:hidden}
+details.dive summary{padding:.8rem 1.1rem;cursor:pointer;font-weight:600;color:var(--accent);
+  background:var(--code-bg);list-style:none;position:relative}
+details.dive summary::after{content:"+";position:absolute;right:1.1rem;font-weight:400}
+details.dive[open] summary::after{content:"–"}
+details.dive .dive-body{padding:.8rem 1.1rem}
+details.dive a{display:block;margin:.3rem 0}
+.sources{margin-top:2rem;font-size:.9rem;color:var(--sub)}
+.sources ol{margin:.4rem 0 0 1.2rem;padding:0}
+.sources a{color:var(--accent);word-break:break-all}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);
+  font-size:.85rem;color:var(--sub);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+a{color:var(--accent)}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#14161a;--card:#1d2026;--ink:#e6e8eb;--sub:#9aa3af;
+    --accent:#e08a5a;--accent-soft:#2a211c;--line:#2d323a;--code-bg:#23272e}
+  blockquote{color:#b8c0ca}
+}
+/* ---- AI 伴读 widget ---- */
+#cw-fab{position:fixed;right:1.1rem;top:50%;transform:translateY(-50%);z-index:9000;
+  width:2.75rem;height:2.75rem;display:flex;align-items:center;justify-content:center;
+  border:none;border-radius:50%;background:var(--accent);color:#fff;
+  cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.18);font-family:inherit}
+#cw-fab .cw-fab-mark{font-size:1.25rem;line-height:1}
+#cw-fab.open{display:none}
+#cw-panel{position:fixed;right:1.1rem;top:50%;z-index:9001;width:min(400px,calc(100vw - 1.6rem));
+  height:min(600px,calc(100vh - 4.5rem));display:flex;flex-direction:column;background:var(--card);
+  border:1px solid var(--line);border-radius:.9rem;box-shadow:0 12px 40px rgba(0,0,0,.25);
+  opacity:0;transform:translateY(calc(-50% + 14px)) scale(.98);pointer-events:none;
+  transition:opacity .18s ease,transform .18s ease;overflow:hidden}
+#cw-panel.open{opacity:1;transform:translateY(-50%);pointer-events:auto}
+.cw-head{display:flex;align-items:center;justify-content:space-between;padding:.7rem .9rem;
+  border-bottom:1px solid var(--line);background:var(--code-bg);
+  cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none}
+.cw-head:active{cursor:grabbing}
+.cw-title{font-weight:600;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cw-head-actions{display:flex;gap:.4rem}
+.cw-btn{width:2rem;height:2rem;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:.5rem;cursor:pointer;font-size:1rem;line-height:1}
+.cw-list{display:flex;gap:.4rem;padding:.55rem .7rem;overflow-x:auto;border-bottom:1px solid var(--line)}
+.cw-pill{flex:0 0 auto;max-width:10rem;padding:.3rem .7rem;border:1px solid var(--line);border-radius:2rem;
+  background:var(--card);color:var(--sub);font-size:.8rem;cursor:pointer;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap}
+.cw-pill.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.cw-msgs{flex:1;overflow-y:auto;padding:.9rem;display:flex;flex-direction:column;gap:.6rem}
+.cw-welcome{text-align:center;color:var(--sub);font-size:.9rem;margin:auto;max-width:17rem}
+.cw-welcome p{margin:.5rem 0 0}
+.cw-msg{display:flex}
+.cw-msg.user{justify-content:flex-end}
+.cw-bubble{max-width:82%;padding:.55rem .8rem;border-radius:1rem;font-size:.92rem;line-height:1.6;
+  background:var(--code-bg);color:var(--ink);white-space:pre-wrap;word-break:break-word}
+.cw-msg.user .cw-bubble{background:var(--accent);color:#fff}
+.cw-bubble.failed{opacity:.6;border:1px dashed var(--sub)}
+.cw-bubble.interrupted{opacity:.75;font-style:italic}
+.cw-bubble.typing span{display:inline-block;width:6px;height:6px;margin:0 2px;border-radius:50%;
+  background:var(--sub);animation:cw-blink 1.2s infinite}
+.cw-bubble.typing span:nth-child(2){animation-delay:.2s}
+.cw-bubble.typing span:nth-child(3){animation-delay:.4s}
+@keyframes cw-blink{0%,60%,100%{opacity:.25}30%{opacity:1}}
+.cw-login{padding:1.2rem;text-align:center;color:var(--sub);font-size:.9rem}
+.cw-login-btn{margin-top:.6rem;padding:.5rem 1.4rem;border:none;border-radius:2rem;background:var(--accent);
+  color:#fff;font-weight:600;cursor:pointer;font-family:inherit}
+.cw-notice{padding:.45rem .9rem;background:var(--accent-soft);color:var(--accent);font-size:.82rem;
+  border-top:1px solid var(--line)}
+.cw-composer{border-top:1px solid var(--line);padding:.6rem .7rem;background:var(--code-bg)}
+.cw-composer textarea{width:100%;border:1px solid var(--line);border-radius:.6rem;background:var(--card);
+  color:var(--ink);padding:.5rem .6rem;font-size:.92rem;font-family:inherit;resize:none;line-height:1.5}
+.cw-composer-row{display:flex;justify-content:flex-end;align-items:center;gap:.5rem;margin-top:.45rem}
+.cw-stop{border:1px solid var(--line);background:transparent;color:var(--sub);border-radius:2rem;
+  padding:.35rem .9rem;font-size:.82rem;cursor:pointer}
+.cw-send{border:none;border-radius:2rem;background:var(--accent);color:#fff;padding:.35rem 1.1rem;
+  font-size:.88rem;font-weight:600;cursor:pointer}
+.cw-send:disabled{opacity:.4;cursor:default}
+@media (max-width:480px){
+  #cw-panel{width:min(340px,86vw);height:min(480px,56vh)}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">每日好奇心讲透 · Curiosity Daily</div>
+  <h1>瑞士冬天，为什么山下灰了一整天，山上却阳光灿烂？</h1>
+  <div class="date">2026-12-31</div>
+</header>
+<div class="summary"><b>一句话结论：</b>瑞士高原冬天常积着一池湿冷空气，想上山晒太阳，先看雾顶海拔，再看山有多高。</div>
+<p>假设有一座海拔 1100 米的山，缆车下站在海拔 500 米。上周，你从灰蒙蒙的车站出发，半路突然钻进一片蓝天。今天，同一个车站，同一班车，到了山顶，眼前却只剩一根缆绳，连下一座支架都看不清。两天的山下预报写的都是雾。出门前，能不能看出区别？</p><h2>先把瑞士地图侧过来看</h2><p>从汝拉山向阿尔卑斯山切一刀，夹在两者之间的瑞士高原就像一只长槽。秋冬遇到稳定的高气压，夜空晴朗，地面向外辐射热量，贴着地面的空气也跟着变冷。另一股冷空气从两侧山谷沿地势缓缓流下来。两股冷空气在槽底会合，越积越深。</p><p>这时，爬高一段，气温反而可能升高。气象学把这种气温随高度上升的现象叫作逆温。冷空气密度大，待在暖空气下面，这种排列很稳定，上下两层很难充分混合。把它想成一池冷水，就容易理解为什么隔着几座城镇，窗外可能是同一片灰。</p><p>空气冷到一定程度，其中的水汽就会凝结成细小水滴。水滴悬在地面附近，人走在里面，看到的是雾；如果云底离开地面，人在下面能看清街道，抬头却只见一层灰白，那就是低层云。站到山上回头看，灰色的天花板又成了白色的云海。</p><h2>最容易猜反的一件事：起风了，雾顶反而更高</h2><p>我们习惯想象风会把雾吹散。可要是风沿着长槽把更多冷空气送进来呢？瑞士天气预报里常见的 Bise，指从东北方向吹来的风。它能让冷空气在汝拉山和阿尔卑斯山之间堆积，雾顶随之抬升，有时还会向阿尔卑斯山前地带和山谷深处推进。</p><div class="steps" data-steps="[{&quot;title&quot;: &quot;高压中心在阿尔卑斯山上空&quot;, &quot;text&quot;: &quot;雾顶常在海拔 800 至 900 米。山顶高出约 200 至 300 米，有机会从上面看云海。&quot;}, {&quot;title&quot;: &quot;吹起微弱的 Bise&quot;, &quot;text&quot;: &quot;雾顶常在海拔 900 至 1200 米。1100 米恰好落在这个范围内，单凭山高已经很难判断。&quot;}, {&quot;title&quot;: &quot;Bise 增强到中等强度&quot;, &quot;text&quot;: &quot;雾顶可升至海拔 1500 米。山顶比雾顶低约 400 米，坐到终点也未必穿得出去。&quot;}]"><div class="steps-head">换一换风向，看同一座 1100 米的山</div><div class="steps-body"></div><div class="steps-nav"><button class="step-prev">上一步</button><span class="steps-progress"></span><button class="step-next">下一步</button></div></div><p>这里还有个容易忽略的区别：低于雾顶，不一定就在雾里。假如云底在 1200 米，站在 1100 米的山上仍能看清脚下的路，只是看不见太阳。判断能不能看远，要看自己是否处在云层中；判断能不能俯瞰云海，要看自己是否越过了云层上缘。</p><h2>等到中午，还是换个高度？</h2><p>瑞士气象局指出，11 月和 12 月尤其容易出现一整天甚至连续几天不散的雾或低层云。冬日阳光本来就弱，云层又挡住一部分阳光，地面不容易暖起来，冷空气也就难以借着白天的升温与上层空气混合。早晨等到中午，可能仍在同一池冷空气里。</p><p>出发前可以做个小实验：在德语预报里找 Nebelobergrenze，也就是雾顶海拔。记下预报范围，再查目的地观景台的海拔。注意，缆车爬升 600 米是上下站的高度差，不能拿它直接跟雾顶比较。最后打开山顶实时摄像头，核对时间戳，看看画面里是蓝天、白墙，还是头顶另有一层云。</p><blockquote>下次看到一张云海照片，先猜拍摄者站在多高，再问当天的雾顶有多高。两者的差，比山峰的名气更能解释那张照片。</blockquote><details class="dive"><summary>想继续深入？看气象员怎样判断雾顶</summary><div class="dive-body"><a href="https://www.meteoschweiz.admin.ch/ueber-uns/meteoschweiz-blog/de/2024/10/nebelobergrenze-vorhersagen.html">雾顶高度如何预报？（德语） — 对照预报中的风向和雾顶，理解为什么经验范围不能当作当天实况。</a></div></details>
+<div class="relation">
+  <h2>和你的关系</h2>
+  <p>和你的关系：冬日出行想找阳光，可以先比较观景台与预报雾顶的海拔，再用实时画面确认。文中数字是经验范围，不是今天的天气预报。</p>
+</div>
+<div class="sources">
+  <strong>来源与延伸阅读</strong>
+  <ol><li><a href="https://www.meteoswiss.admin.ch/weather/weather-and-climate-from-a-to-z/fog/swiss-plateau-fog-hole.html">MeteoSwiss｜瑞士高原为何多雾</a></li><li><a href="https://www.meteoswiss.admin.ch/weather/weather-and-climate-from-a-to-z/fog-top-height.html">MeteoSwiss｜风向与雾顶高度</a></li></ol>
+</div>
+<footer>
+  <a href="../index.html">← 全部讲透文章</a>
+  <span>由 AI 每日检索·核实·撰写</span>
+</footer>
+</div>
+<script src="../js/mermaid.min.js"></script>
+<script src="../js/echarts.min.js"></script>
+<script>window.CHAT_HOME = 'https://curiosity-g3fpnjdxbtb.qoder.website/articles/2026-12-31.html';</script>
+<script type="module" src="../js/chat-widget.js?v=30"></script>
+<script>
+mermaid.initialize({startOnLoad:true,theme:'neutral'});
+// 分步动态讲解器
+document.querySelectorAll('.steps').forEach(function(el){
+  var steps=JSON.parse(el.getAttribute('data-steps'));
+  var body=el.querySelector('.steps-body'),bar=el.querySelector('.steps-progress');
+  var prev=el.querySelector('.step-prev'),next=el.querySelector('.step-next'),i=0;
+  function show(){
+    body.classList.remove('switching');void body.offsetWidth;body.classList.add('switching');
+    var s=steps[i];
+    body.innerHTML='<div class="steps-title">'+(i+1)+'. '+s.title+'</div><p class="steps-text">'+s.text+'</p>';
+    bar.textContent=(i+1)+' / '+steps.length;
+    prev.disabled=(i===0);next.disabled=(i===steps.length-1);
+  }
+  prev.addEventListener('click',function(){if(i>0){i--;show();}});
+  next.addEventListener('click',function(){if(i<steps.length-1){i++;show();}});
+  show();
+});
+// 动态数据图（echarts）
+document.querySelectorAll('.chart').forEach(function(el){
+  var opt=JSON.parse(el.getAttribute('data-option'));
+  var c=echarts.init(el, null, {renderer:'svg'});
+  c.setOption(opt);
+  window.addEventListener('resize',function(){c.resize();});
+});
+</script>
+</body>
+</html>
