@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>手机电池能撑 800 次充电，为什么不等于能用 800 天？ · 每日好奇心讲透</title>
+<style>
+:root{
+  --bg:#faf9f7; --card:#ffffff; --ink:#1f2328; --sub:#6b7280;
+  --accent:#b4552d; --accent-soft:#f6e8df; --line:#e8e4dd; --code-bg:#f4f2ee;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+  line-height:1.85;font-size:17px}
+.wrap{max-width:46rem;margin:0 auto;padding:2.5rem 1.25rem 4rem}
+header{border-bottom:2px solid var(--ink);padding-bottom:1rem;margin-bottom:2rem}
+.brand{font-size:.85rem;letter-spacing:.12em;color:var(--sub);text-transform:uppercase}
+h1{font-size:1.75rem;line-height:1.4;margin:.5rem 0 .75rem}
+.date{font-size:.9rem;color:var(--sub)}
+.summary{background:var(--accent-soft);border-left:4px solid var(--accent);
+  padding:1rem 1.25rem;border-radius:0 .5rem .5rem 0;margin:1.5rem 0;font-weight:500}
+.summary b{color:var(--accent)}
+h2{font-size:1.25rem;margin:2.2rem 0 .8rem;padding-bottom:.35rem;border-bottom:1px solid var(--line)}
+p{margin:.8rem 0}
+ul,ol{margin:.8rem 0;padding-left:1.5rem}
+li{margin:.35rem 0}
+blockquote{margin:1.2rem 0;padding:.6rem 1.2rem;background:var(--code-bg);
+  border-left:3px solid var(--sub);border-radius:0 .4rem .4rem 0;color:#4b5563}
+table{width:100%;border-collapse:collapse;margin:1.2rem 0;font-size:.95rem;background:var(--card)}
+th,td{border:1px solid var(--line);padding:.6rem .8rem;text-align:left}
+th{background:var(--code-bg);font-weight:600}
+.diagram{background:var(--card);border:1px solid var(--line);border-radius:.6rem;
+  padding:1.2rem;margin:1.2rem 0;overflow-x:auto}
+.diagram-label{font-size:.8rem;color:var(--sub);letter-spacing:.08em;margin-bottom:.6rem;text-transform:uppercase}
+.relation{margin-top:2.5rem;padding:1.2rem 1.4rem;border:1px solid var(--accent);
+  border-radius:.6rem;background:var(--card)}
+.relation h2{border:none;margin:0 0 .5rem;padding:0;font-size:1.1rem;color:var(--accent)}
+.steps{background:var(--card);border:1px solid var(--line);border-radius:.6rem;
+  padding:1.2rem;margin:1.2rem 0}
+.steps-head{font-size:.8rem;color:var(--sub);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.6rem}
+.steps-title{font-weight:600;margin:.2rem 0 .5rem;color:var(--accent)}
+.steps-text{margin:0;min-height:3.4em}
+.steps-nav{display:flex;align-items:center;gap:.8rem;margin-top:1rem}
+.steps-nav button{flex:1;padding:.5rem;border:1px solid var(--accent);background:transparent;
+  color:var(--accent);border-radius:.4rem;font-size:.9rem;cursor:pointer}
+.steps-nav button:disabled{opacity:.35;cursor:default}
+.steps-progress{font-size:.8rem;color:var(--sub);min-width:3rem;text-align:center}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.steps-body.switching{animation:fadeUp .3s ease}
+details.dive{margin:1.2rem 0;border:1px solid var(--line);border-radius:.6rem;background:var(--card);overflow:hidden}
+details.dive summary{padding:.8rem 1.1rem;cursor:pointer;font-weight:600;color:var(--accent);
+  background:var(--code-bg);list-style:none;position:relative}
+details.dive summary::after{content:"+";position:absolute;right:1.1rem;font-weight:400}
+details.dive[open] summary::after{content:"–"}
+details.dive .dive-body{padding:.8rem 1.1rem}
+details.dive a{display:block;margin:.3rem 0}
+.sources{margin-top:2rem;font-size:.9rem;color:var(--sub)}
+.sources ol{margin:.4rem 0 0 1.2rem;padding:0}
+.sources a{color:var(--accent);word-break:break-all}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);
+  font-size:.85rem;color:var(--sub);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+a{color:var(--accent)}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#14161a;--card:#1d2026;--ink:#e6e8eb;--sub:#9aa3af;
+    --accent:#e08a5a;--accent-soft:#2a211c;--line:#2d323a;--code-bg:#23272e}
+  blockquote{color:#b8c0ca}
+}
+/* ---- AI 伴读 widget ---- */
+#cw-fab{position:fixed;right:1.1rem;top:50%;transform:translateY(-50%);z-index:9000;
+  width:2.75rem;height:2.75rem;display:flex;align-items:center;justify-content:center;
+  border:none;border-radius:50%;background:var(--accent);color:#fff;
+  cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.18);font-family:inherit}
+#cw-fab .cw-fab-mark{font-size:1.25rem;line-height:1}
+#cw-fab.open{display:none}
+#cw-panel{position:fixed;right:1.1rem;top:50%;z-index:9001;width:min(400px,calc(100vw - 1.6rem));
+  height:min(600px,calc(100vh - 4.5rem));display:flex;flex-direction:column;background:var(--card);
+  border:1px solid var(--line);border-radius:.9rem;box-shadow:0 12px 40px rgba(0,0,0,.25);
+  opacity:0;transform:translateY(calc(-50% + 14px)) scale(.98);pointer-events:none;
+  transition:opacity .18s ease,transform .18s ease;overflow:hidden}
+#cw-panel.open{opacity:1;transform:translateY(-50%);pointer-events:auto}
+.cw-head{display:flex;align-items:center;justify-content:space-between;padding:.7rem .9rem;
+  border-bottom:1px solid var(--line);background:var(--code-bg);
+  cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none}
+.cw-head:active{cursor:grabbing}
+.cw-title{font-weight:600;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cw-head-actions{display:flex;gap:.4rem}
+.cw-btn{width:2rem;height:2rem;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:.5rem;cursor:pointer;font-size:1rem;line-height:1}
+.cw-list{display:flex;gap:.4rem;padding:.55rem .7rem;overflow-x:auto;border-bottom:1px solid var(--line)}
+.cw-pill{flex:0 0 auto;max-width:10rem;padding:.3rem .7rem;border:1px solid var(--line);border-radius:2rem;
+  background:var(--card);color:var(--sub);font-size:.8rem;cursor:pointer;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap}
+.cw-pill.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.cw-msgs{flex:1;overflow-y:auto;padding:.9rem;display:flex;flex-direction:column;gap:.6rem}
+.cw-welcome{text-align:center;color:var(--sub);font-size:.9rem;margin:auto;max-width:17rem}
+.cw-welcome p{margin:.5rem 0 0}
+.cw-msg{display:flex}
+.cw-msg.user{justify-content:flex-end}
+.cw-bubble{max-width:82%;padding:.55rem .8rem;border-radius:1rem;font-size:.92rem;line-height:1.6;
+  background:var(--code-bg);color:var(--ink);white-space:pre-wrap;word-break:break-word}
+.cw-msg.user .cw-bubble{background:var(--accent);color:#fff}
+.cw-bubble.failed{opacity:.6;border:1px dashed var(--sub)}
+.cw-bubble.interrupted{opacity:.75;font-style:italic}
+.cw-bubble.typing span{display:inline-block;width:6px;height:6px;margin:0 2px;border-radius:50%;
+  background:var(--sub);animation:cw-blink 1.2s infinite}
+.cw-bubble.typing span:nth-child(2){animation-delay:.2s}
+.cw-bubble.typing span:nth-child(3){animation-delay:.4s}
+@keyframes cw-blink{0%,60%,100%{opacity:.25}30%{opacity:1}}
+.cw-login{padding:1.2rem;text-align:center;color:var(--sub);font-size:.9rem}
+.cw-login-btn{margin-top:.6rem;padding:.5rem 1.4rem;border:none;border-radius:2rem;background:var(--accent);
+  color:#fff;font-weight:600;cursor:pointer;font-family:inherit}
+.cw-notice{padding:.45rem .9rem;background:var(--accent-soft);color:var(--accent);font-size:.82rem;
+  border-top:1px solid var(--line)}
+.cw-composer{border-top:1px solid var(--line);padding:.6rem .7rem;background:var(--code-bg)}
+.cw-composer textarea{width:100%;border:1px solid var(--line);border-radius:.6rem;background:var(--card);
+  color:var(--ink);padding:.5rem .6rem;font-size:.92rem;font-family:inherit;resize:none;line-height:1.5}
+.cw-composer-row{display:flex;justify-content:flex-end;align-items:center;gap:.5rem;margin-top:.45rem}
+.cw-stop{border:1px solid var(--line);background:transparent;color:var(--sub);border-radius:2rem;
+  padding:.35rem .9rem;font-size:.82rem;cursor:pointer}
+.cw-send{border:none;border-radius:2rem;background:var(--accent);color:#fff;padding:.35rem 1.1rem;
+  font-size:.88rem;font-weight:600;cursor:pointer}
+.cw-send:disabled{opacity:.4;cursor:default}
+@media (max-width:480px){
+  #cw-panel{width:min(340px,86vw);height:min(480px,56vh)}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">每日好奇心讲透 · Curiosity Daily</div>
+  <h1>手机电池能撑 800 次充电，为什么不等于能用 800 天？</h1>
+  <div class="date">2027-01-01</div>
+</header>
+<div class="summary"><b>一句话结论：</b>欧盟正在把手机电池的寿命变成可以比较的商品参数，但真正决定一部手机能用多久的，是续航、衰减和维修成本共同构成的系统。</div>
+<h2>01｜2027 年，手机又要回到能换电池的时代了吗？</h2><p>新年第一天，先想一个关于产品设计的问题：如果手机的处理器依然够快，屏幕依然完好，只是电池越来越不耐用，你究竟应该换一块电池，还是换一部手机？</p><p>这个问题正在成为欧洲产品监管的一部分。2027 年 2 月 18 日，欧盟关于便携式电池可拆卸、可更换的相关要求将迎来重要实施节点。不过，欧盟委员会在 2026 年 7 月又公布了六类新增豁免。把这件事简单理解为所有手机都必须恢复徒手掀开后盖，显然过于乐观。</p><p>相比尚有适用条件的拆卸规定，另一项已经实施的变化更值得普通消费者关注：从 2025 年 6 月 20 日起，欧盟开始对智能手机和平板电脑实施新的能源标签制度。电池耐久性第一次成为这套标签中可以直接比较的指标之一。这里讨论的是欧盟市场规则，并不意味着瑞士自动适用同一法规。</p><h2>02｜一块电池，其实有两种不同的寿命</h2><p>买手机时，我们习惯问：充满一次能用多久？但这只回答了续航问题。另一个问题是：经过长期反复充放电，它还能存下多少电？这才是电池耐久性。</p><p>欧盟的生态设计要求给出了一个明确底线：智能手机电池经过至少 800 次充放电循环之后，仍须保留至少 80% 的初始容量。充放电循环是衡量电池反复储存和释放电能的一种测试单位，不是简单统计插了多少次充电线。</p><p>注意这里的两个限定词：至少、容量。800 次不是报废倒计时，80% 也不是手机突然无法开机的临界点。它们共同定义的是一个耐久性测试门槛，而非对个人使用年限的承诺。</p><div class="steps" data-steps="[{&quot;title&quot;: &quot;第一步｜设定共同基准&quot;, &quot;text&quot;: &quot;假设两部手机都以 800 个完整循环作为比较基准。为了只观察使用强度的影响，暂时忽略其他老化因素。&quot;}, {&quot;title&quot;: &quot;第二步｜模拟轻度使用&quot;, &quot;text&quot;: &quot;假设每天消耗相当于半个完整循环的电量，那么达到 800 个循环需要 800 ÷ 0.5＝1600 天，约 4.4 年。&quot;}, {&quot;title&quot;: &quot;第三步｜模拟重度使用&quot;, &quot;text&quot;: &quot;假设旅行拍摄期间平均每天消耗相当于 1.5 个完整循环的电量，那么达到相同基准只需约 533 天，约 1.5 年。&quot;}, {&quot;title&quot;: &quot;第四步｜识别模型边界&quot;, &quot;text&quot;: &quot;两者达到相同循环数的时间相差三倍。这是控制变量后的算术演示，不是实际寿命预测，更不代表达到该数字就需要更换电池。&quot;}]"><div class="steps-head">动手算一遍：同样的电池，为什么使用年限不同？</div><div class="steps-body"></div><div class="steps-nav"><button class="step-prev">上一步</button><span class="steps-progress"></span><button class="step-next">下一步</button></div></div><h2>03｜反直觉：电池更耐用，手机反而未必更适合你</h2><p>假设有两部虚构的手机。甲的单次续航为 30 小时，电池耐久性为 800 个循环；乙的单次续航为 20 小时，耐久性为 1000 个循环。只看循环数，乙显然占优。但如果把问题改成：在达到各自的耐久性基准之前，哪部手机理论上能提供更多使用时间呢？</p><p>做一个极度简化的计算，暂不考虑容量衰减：甲是 30 乘以 800，得到 24000 小时；乙是 20 乘以 1000，得到 20000 小时。甲反而高出 20%。这些数字是假设，不是任何真实机型的测试结果。</p><p>这个实验的价值在于揭示指标之间的关系：如果一部手机每次充满电能支撑更多工作，在相同使用需求下，它就不必那么快累积充放电循环。单次续航和循环耐久性不是互不相干的两张成绩单。</p><p>再加入第三个变量，结论还会改变：电池能否经济地更换。倘若一部手机可以方便地换电池，那么电池到达使用瓶颈，并不必然意味着整机到达使用瓶颈。这也是为什么维修能力值得与能源效率放在一起看。</p><h2>04｜下次买手机，试试这套三问法</h2><div class="steps" data-steps="[{&quot;title&quot;: &quot;第一问｜一次充电能完成多少任务？&quot;, &quot;text&quot;: &quot;比较统一测试条件下的单次续航时间，并结合自己最重要的场景，例如全天导航、拍摄或视频录制。不要把标准测试时间直接当成现场续航承诺。&quot;}, {&quot;title&quot;: &quot;第二问｜反复使用后还能剩下多少？&quot;, &quot;text&quot;: &quot;查看电池循环耐久性。把它与单次续航一起比较，而不是孤立地追求最大的循环数字。&quot;}, {&quot;title&quot;: &quot;第三问｜最先老化的部件能否单独更新？&quot;, &quot;text&quot;: &quot;查看可维修性等级，再查实际更换电池的报价和服务条件。可维修性指产品被拆解、维护和恢复功能的难易程度，等级本身不等于维修价格。&quot;}]"><div class="steps-head">把能源标签变成购买决策工具</div><div class="steps-body"></div><div class="steps-nav"><button class="step-prev">上一步</button><span class="steps-progress"></span><button class="step-next">下一步</button></div></div><h2>05｜今天可以带走的一条产品原则</h2><p>评价一个准备长期使用的产品，不要只看它刚买来时的峰值性能。还要看它每次能交付多少有效服务、性能如何随使用逐渐下降，以及最容易老化的部件能否独立更新。</p><p>一部手机真正昂贵的地方，可能不是电池会老化，而是当一个部件老化时，你不得不为其他仍然完好的部件重新付一次钱。好的产品设计，应当尽量让局部损耗停留在局部，而不是扩散成整机替换。</p><details class="dive"><summary>深入阅读｜亲自看懂欧洲手机能源标签与电池新规</summary><div class="dive-body"><a href="https://energy-efficient-products.ec.europa.eu/product-list/smartphones-and-tablets_en">欧盟委员会：智能手机与平板电脑产品要求 — 核对 800 次循环、80% 剩余容量的监管底线，以及能源标签和生态设计要求。</a><a href="https://energy-efficient-products.ec.europa.eu/document/download/7e3c83fd-a46f-4939-8b82-e9ae6611f942_en?filename=Smartphones%26Tablets_ConsumerGuidelines_08.06.2026.pdf&amp;prefLang=de">新版能源标签消费者指南（PDF） — 建议直接查看标签示意图，区分单次续航、电池循环耐久性和可维修性等指标。</a><a href="https://environment.ec.europa.eu/news/commission-adds-exemptions-portable-battery-removal-rules-2026-07-14_en">欧盟委员会：为什么电池可拆卸要求存在例外？ — 阅读 2026 年 7 月公布的新增豁免类别，理解可更换性要求并非对所有产品采取完全相同的设计约束。</a></div></details>
+<div class="relation">
+  <h2>和你的关系</h2>
+  <p>和你的关系：下次买手机，尤其是准备带它旅行、拍照、录视频并长期使用时，可以用一套比单看电池容量更有效的判断方法。</p>
+</div>
+<div class="sources">
+  <strong>来源与延伸阅读</strong>
+  <ol><li><a href="https://energy-efficient-products.ec.europa.eu/product-list/smartphones-and-tablets_en">欧盟委员会：智能手机和平板电脑的生态设计及能源标签</a></li><li><a href="https://energy-efficient-products.ec.europa.eu/document/download/7e3c83fd-a46f-4939-8b82-e9ae6611f942_en?filename=Smartphones%26Tablets_ConsumerGuidelines_08.06.2026.pdf&amp;prefLang=de">欧盟委员会：智能手机与平板电脑新版能源标签消费者指南</a></li><li><a href="https://environment.ec.europa.eu/news/commission-adds-exemptions-portable-battery-removal-rules-2026-07-14_en">欧盟委员会：2026 年新增便携式电池可拆卸规定的豁免类别</a></li></ol>
+</div>
+<footer>
+  <a href="../index.html">← 全部讲透文章</a>
+  <span>由 AI 每日检索·核实·撰写</span>
+</footer>
+</div>
+<script src="../js/mermaid.min.js"></script>
+<script src="../js/echarts.min.js"></script>
+<script>window.CHAT_HOME = 'https://curiosity-g3fpnjdxbtb.qoder.website/articles/2027-01-01.html';</script>
+<script type="module" src="../js/chat-widget.js?v=30"></script>
+<script>
+mermaid.initialize({startOnLoad:true,theme:'neutral'});
+// 分步动态讲解器
+document.querySelectorAll('.steps').forEach(function(el){
+  var steps=JSON.parse(el.getAttribute('data-steps'));
+  var body=el.querySelector('.steps-body'),bar=el.querySelector('.steps-progress');
+  var prev=el.querySelector('.step-prev'),next=el.querySelector('.step-next'),i=0;
+  function show(){
+    body.classList.remove('switching');void body.offsetWidth;body.classList.add('switching');
+    var s=steps[i];
+    body.innerHTML='<div class="steps-title">'+(i+1)+'. '+s.title+'</div><p class="steps-text">'+s.text+'</p>';
+    bar.textContent=(i+1)+' / '+steps.length;
+    prev.disabled=(i===0);next.disabled=(i===steps.length-1);
+  }
+  prev.addEventListener('click',function(){if(i>0){i--;show();}});
+  next.addEventListener('click',function(){if(i<steps.length-1){i++;show();}});
+  show();
+});
+// 动态数据图（echarts）
+document.querySelectorAll('.chart').forEach(function(el){
+  var opt=JSON.parse(el.getAttribute('data-option'));
+  var c=echarts.init(el, null, {renderer:'svg'});
+  c.setOption(opt);
+  window.addEventListener('resize',function(){c.resize();});
+});
+</script>
+</body>
+</html>
